@@ -1,0 +1,109 @@
+[gd_scene load_steps=14 format=3 uid="uid://0qhkb5lfq675"]
+
+[ext_resource type="Texture2D" uid="uid://c0dfhci2xafav" path="res://Assets/Traps/Saw/On (38x38).png" id="1_1vsxg"]
+[ext_resource type="Script" uid="uid://ds4s3s7llhfk0" path="res://Scenes/Enemies/Saw.gd" id="1_jxwgy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqw8a"]
+atlas = ExtResource("1_1vsxg")
+region = Rect2(0, 0, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7nyjy"]
+atlas = ExtResource("1_1vsxg")
+region = Rect2(38, 0, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tyurm"]
+atlas = ExtResource("1_1vsxg")
+region = Rect2(76, 0, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23dts"]
+atlas = ExtResource("1_1vsxg")
+region = Rect2(114, 0, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlaxc"]
+atlas = ExtResource("1_1vsxg")
+region = Rect2(152, 0, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xaeee"]
+atlas = ExtResource("1_1vsxg")
+region = Rect2(190, 0, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2f1bw"]
+atlas = ExtResource("1_1vsxg")
+region = Rect2(228, 0, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a43sp"]
+atlas = ExtResource("1_1vsxg")
+region = Rect2(266, 0, 38, 38)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4g885"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wqw8a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7nyjy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tyurm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23dts")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlaxc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xaeee")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2f1bw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a43sp")
+}],
+"loop": true,
+"name": &"on",
+"speed": 30.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ul0p0"]
+size = Vector2(21, 6)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5tl47"]
+
+[node name="saw" type="CharacterBody2D"]
+position = Vector2(3, 5)
+collision_layer = 2
+script = ExtResource("1_jxwgy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-2, -4)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_4g885")
+animation = &"on"
+autoplay = "on"
+frame = 7
+frame_progress = 0.190392
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, -3)
+shape = SubResource("RectangleShape2D_ul0p0")
+
+[node name="raycast_floor_detection" type="RayCast2D" parent="."]
+position = Vector2(40, -21)
+scale = Vector2(2.88582, 1.62367)
+target_position = Vector2(0, 16)
+
+[node name="raycast_wall_detection" type="RayCast2D" parent="."]
+position = Vector2(-2, -2.5)
+target_position = Vector2(40, 0)
+
+[node name="damage_zone" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="damage_zone"]
+position = Vector2(-2, -3)
+scale = Vector2(3.83679, 3.76161)
+shape = SubResource("CircleShape2D_5tl47")

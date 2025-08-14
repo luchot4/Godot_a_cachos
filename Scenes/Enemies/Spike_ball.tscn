@@ -1,0 +1,91 @@
+[gd_scene load_steps=9 format=3 uid="uid://cqiaqcrli2bhs"]
+
+[ext_resource type="Script" uid="uid://dqjyrp7bis8l6" path="res://Scenes/Enemies/spike_ball.gd" id="1_nrrcl"]
+[ext_resource type="PackedScene" uid="uid://dclqp23l8jhtd" path="res://Scenes/Enemies/One_chain.tscn" id="2_jl64y"]
+[ext_resource type="Texture2D" uid="uid://dy4u5iib7xlxx" path="res://Assets/Traps/Spiked Ball/Spiked Ball.png" id="2_nuh6d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jl64y"]
+radius = 23.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nrrcl"]
+radius = 12.51
+
+[sub_resource type="Animation" id="Animation_nrrcl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_jl64y"]
+resource_name = "rotation"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f5r1o"]
+_data = {
+&"RESET": SubResource("Animation_nrrcl"),
+&"rotation": SubResource("Animation_jl64y")
+}
+
+[node name="SpikeBall" type="Node2D"]
+script = ExtResource("1_nrrcl")
+
+[node name="One_chain" parent="." instance=ExtResource("2_jl64y")]
+
+[node name="SpikedBall" type="Sprite2D" parent="."]
+position = Vector2(0, 30)
+scale = Vector2(2, 2)
+texture = ExtResource("2_nuh6d")
+
+[node name="area_colition_with_map" type="Area2D" parent="SpikedBall"]
+position = Vector2(0, -15)
+scale = Vector2(0.5, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpikedBall/area_colition_with_map"]
+position = Vector2(1, 32)
+shape = SubResource("CircleShape2D_jl64y")
+
+[node name="damage_zone" type="Area2D" parent="SpikedBall"]
+collision_layer = 2
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpikedBall/damage_zone"]
+modulate = Color(0.983526, 0.473814, 0.26786, 1)
+position = Vector2(0.5, 1)
+shape = SubResource("CircleShape2D_nrrcl")
+
+[node name="raycast_floor_detection" type="RayCast2D" parent="."]
+target_position = Vector2(0, 60)
+
+[node name="safeTime" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="animation_rotation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_f5r1o")
+}
+
+[connection signal="body_entered" from="SpikedBall/area_colition_with_map" to="." method="_on_area_colition_with_map_body_entered"]
+[connection signal="timeout" from="safeTime" to="." method="_on_safe_time_timeout"]

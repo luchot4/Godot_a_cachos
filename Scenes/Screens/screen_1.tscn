@@ -1,0 +1,93 @@
+[gd_scene load_steps=12 format=3 uid="uid://c31rcqryp674i"]
+
+[ext_resource type="PackedScene" uid="uid://pvxp3tfkde3h" path="res://Scenes/Characters/Ninja_frog.tscn" id="1_u0c7k"]
+[ext_resource type="PackedScene" uid="uid://dah0nuat7lli0" path="res://Scenes/Escenarios/escenario.tscn" id="2_ui86x"]
+[ext_resource type="PackedScene" uid="uid://3ku6ae3e0s4b" path="res://Scenes/Backgrounds/prueba_background.tscn" id="3_c0w7h"]
+[ext_resource type="PackedScene" uid="uid://5fg2o0kvu1l4" path="res://Scenes/Escenarios/MovingPlataform_1.tscn" id="4_l7wjh"]
+[ext_resource type="PackedScene" uid="uid://0qhkb5lfq675" path="res://Scenes/Enemies/Saw.tscn" id="5_lcvtf"]
+[ext_resource type="PackedScene" uid="uid://dmm2vj8ou31qd" path="res://Scenes/Escenarios/Trampolin.tscn" id="6_syv8n"]
+[ext_resource type="PackedScene" uid="uid://cqiaqcrli2bhs" path="res://Scenes/Enemies/Spike_ball.tscn" id="7_lly1g"]
+
+[sub_resource type="Curve2D" id="Curve2D_j6wbr"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1241, 207, 0, 0, 0, 0, 1737, 207, 0, 0, 0, 0, 1737, 207, 0, 0, 0, 0, 1737, 207)
+}
+point_count = 4
+
+[sub_resource type="Animation" id="Animation_lacrr"]
+length = 0.001
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_vq8sx"]
+resource_name = "regular_move"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6b2oa"]
+_data = {
+&"RESET": SubResource("Animation_lacrr"),
+&"regular_move": SubResource("Animation_vq8sx")
+}
+
+[node name="screen_1" type="Node2D"]
+
+[node name="Ninja_frog" parent="." instance=ExtResource("1_u0c7k")]
+position = Vector2(2983, 163)
+
+[node name="escenario" parent="." instance=ExtResource("2_ui86x")]
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("3_c0w7h")]
+
+[node name="Path2D" type="Path2D" parent="."]
+position = Vector2(-5, 1)
+scale = Vector2(0.999301, 1)
+curve = SubResource("Curve2D_j6wbr")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D"]
+position = Vector2(1241, 207)
+loop = false
+
+[node name="moving_platafomr_1" parent="Path2D/PathFollow2D" instance=ExtResource("4_l7wjh")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Path2D/PathFollow2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_6b2oa")
+}
+autoplay = "regular_move"
+speed_scale = 0.5
+
+[node name="saw" parent="." instance=ExtResource("5_lcvtf")]
+position = Vector2(1523, 530)
+
+[node name="saw2" parent="." instance=ExtResource("5_lcvtf")]
+position = Vector2(2362, 229)
+
+[node name="Trampolin" parent="." instance=ExtResource("6_syv8n")]
+position = Vector2(2721, 491)
+
+[node name="SpikeBall" parent="." instance=ExtResource("7_lly1g")]
+position = Vector2(3234, 419)

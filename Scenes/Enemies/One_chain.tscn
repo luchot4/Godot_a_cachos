@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://dclqp23l8jhtd"]
+
+[ext_resource type="Texture2D" uid="uid://c6v875q2pxn0e" path="res://Assets/Traps/Spiked Ball/Chain.png" id="1_cbaqf"]
+
+[node name="Chain" type="Sprite2D"]
+scale = Vector2(2, 2)
+texture = ExtResource("1_cbaqf")

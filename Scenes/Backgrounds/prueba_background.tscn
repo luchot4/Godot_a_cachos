@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://3ku6ae3e0s4b"]
+
+[ext_resource type="Texture2D" uid="uid://d03s2ahi4ras3" path="res://Assets/Background/Blue.png" id="1_sk4y7"]
+
+[node name="ParallaxBackground" type="ParallaxBackground"]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="."]
+position = Vector2(-2, 2)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Blue" type="Sprite2D" parent="ParallaxLayer"]
+position = Vector2(577.5, 320.5)
+scale = Vector2(18.0156, 10.1094)
+texture = ExtResource("1_sk4y7")
+
+[node name="Blue2" type="Sprite2D" parent="ParallaxLayer"]
+position = Vector2(3378.83, 321)
+scale = Vector2(33.6303, 10.109)
+texture = ExtResource("1_sk4y7")
